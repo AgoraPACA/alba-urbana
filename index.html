@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alba Urbana — L'aube de la ville méditerranéenne</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir:       #0d1b2a;   /* bleu nuit profond */
+      --ardoise:    #1a3550;   /* bleu marine méditerranéen */
+      --beton:      #2e6b8a;   /* bleu mer moyen */
+      --brume:      #7aafc4;   /* bleu ciel voilé */
+      --givre:      #c8dfe8;   /* bleu pâle, écume */
+      --blanc:      #f8f5f0;   /* blanc chaud, sable fin */
+      --signal:     #e8a020;   /* ocre soleil — accent unique */
+      --signal-dim: #c4841a;   /* ocre profond */
+      --fond:       #faf6ef;   /* sable clair, papier méditerranéen */
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--fond);
+      color: var(--noir);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: rgba(245,244,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--givre);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--noir);
+      text-decoration: none;
+    }
+    .nav-logo span {
+      display: inline-block;
+      background: var(--signal);
+      color: var(--noir);
+      padding: 2px 7px;
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--beton);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--noir); }
+
+    .nav-cta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border: 1.5px solid var(--noir);
+      background: transparent;
+      color: var(--noir);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--noir); color: var(--signal); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brume);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.08;
+      color: var(--noir);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--beton);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--beton);
+      max-width: 38ch;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+    .btn-primary {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      background: var(--noir);
+      color: var(--signal);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--ardoise); }
+
+    .btn-ghost {
+      font-size: 0.88rem;
+      color: var(--beton);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Carte SVG stylisée */
+    .hero-visual {
+      background: var(--ardoise);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual svg {
+      width: 100%; height: 100%;
+      position: absolute; inset: 0;
+    }
+
+    .city-label {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--noir);
+      padding: 2.5rem 5rem;
+      display: flex;
+      gap: 0;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 0 2rem;
+      border-left: 1px solid var(--beton);
+    }
+    .stat:first-child { border-left: none; padding-left: 0; }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--signal);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--brume);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── THÈMES ── */
+    .section { padding: 6rem 5rem; }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      margin-bottom: 0.6rem;
+      color: var(--noir);
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--brume);
+      max-width: 50ch;
+      margin-bottom: 3.5rem;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--givre);
+    }
+
+    .theme-card {
+      background: var(--fond);
+      padding: 2.5rem;
+      transition: background 0.25s;
+      cursor: pointer;
+    }
+    .theme-card:hover { background: var(--noir); }
+    .theme-card:hover .theme-title,
+    .theme-card:hover .theme-desc,
+    .theme-card:hover .theme-tag { color: var(--blanc); }
+    .theme-card:hover .theme-icon { color: var(--signal); }
+
+    .theme-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      color: var(--beton);
+      transition: color 0.25s;
+    }
+
+    .theme-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.7rem;
+      color: var(--noir);
+      transition: color 0.25s;
+    }
+
+    .theme-desc {
+      font-size: 0.88rem;
+      color: var(--brume);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+      transition: color 0.25s;
+    }
+
+    .theme-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brume);
+      transition: color 0.25s;
+    }
+
+    /* ── ARTICLE VEDETTE ── */
+    .featured { padding: 0 5rem 6rem; }
+
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--ardoise);
+      overflow: hidden;
+    }
+
+    .featured-img {
+      background: var(--beton);
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grille urbaine dessinée en CSS */
+    .featured-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--brume) 1px, transparent 1px),
+        linear-gradient(90deg, var(--brume) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.15;
+    }
+
+    .featured-img-label {
+      position: absolute;
+      top: 1.5rem; left: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--signal);
+      background: var(--noir);
+      padding: 4px 10px;
+    }
+
+    /* Blocs "bâtiments" */
+    .buildings {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 0 2rem;
+    }
+    .b {
+      background: var(--ardoise);
+      border-top: 2px solid var(--beton);
+      flex: 1;
+    }
+
+    .featured-content {
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 1.2rem;
+    }
+
+    .featured-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      color: var(--blanc);
+      margin-bottom: 1rem;
+    }
+
+    .featured-text {
+      font-size: 0.9rem;
+      color: var(--brume);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .featured-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--beton);
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* ── CARTE INTERACTIVE PREVIEW ── */
+    .map-section {
+      padding: 6rem 5rem;
+      background: var(--noir);
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .map-header .section-title { color: var(--blanc); }
+    .map-header .section-sub { color: var(--brume); margin-bottom: 0; }
+
+    .map-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--signal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--signal);
+      padding-bottom: 2px;
+    }
+
+    .map-preview {
+      height: 380px;
+      background: var(--ardoise);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fond de carte stylisé */
+    .map-preview::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(232,160,32,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,160,32,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Rues simulées */
+    .map-road {
+      position: absolute;
+      background: var(--beton);
+    }
+
+    .map-zone {
+      position: absolute;
+      border: 1px solid rgba(232,160,32,0.25);
+      background: rgba(232,160,32,0.05);
+    }
+
+    .map-pin {
+      position: absolute;
+      width: 10px; height: 10px;
+      background: var(--signal);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(232,160,32,0.2);
+    }
+
+    .map-tooltip {
+      position: absolute;
+      background: var(--noir);
+      color: var(--blanc);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      white-space: nowrap;
+      border-left: 2px solid var(--signal);
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 1.5rem; right: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--brume);
+    }
+    .legend-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 5rem;
+      background: var(--signal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .newsletter-text .section-title { color: var(--noir); margin-bottom: 0.4rem; }
+    .newsletter-text p { font-size: 0.95rem; color: var(--ardoise); }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .newsletter-input {
+      padding: 14px 20px;
+      border: 2px solid var(--noir);
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--noir);
+      width: 280px;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: var(--beton); }
+
+    .newsletter-btn {
+      padding: 14px 24px;
+      background: var(--noir);
+      color: var(--signal);
+      border: 2px solid var(--noir);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .newsletter-btn:hover { background: var(--ardoise); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--noir);
+      padding: 4rem 5rem 2rem;
+      border-top: 1px solid var(--ardoise);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .nav-logo {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--blanc);
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--brume);
+      max-width: 28ch;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brume);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.6rem; }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: var(--givre);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--signal); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--ardoise);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--beton);
+      text-transform: uppercase;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 260px; }
+      .hero-text { padding: 3rem 1.5rem; }
+      .stats-band { padding: 2rem 1.5rem; flex-wrap: wrap; gap: 1.5rem; }
+      .stat { border-left: none; padding: 0; flex-basis: 45%; }
+      .section, .featured, .newsletter { padding: 3rem 1.5rem; }
+      .themes-grid { grid-template-columns: 1fr; }
+      .featured-inner { grid-template-columns: 1fr; }
+      .featured-img { min-height: 200px; }
+      .map-section { padding: 3rem 1.5rem; }
+      .map-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .newsletter { flex-direction: column; align-items: flex-start; }
+      .newsletter-form { flex-direction: column; width: 100%; }
+      .newsletter-input { width: 100%; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      footer { padding: 3rem 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><span>AU</span>Alba Urbana</a>
+    <ul class="nav-links">
+      <li><a href="#themes">Thématiques</a></li>
+      <li><a href="#carte">Carte</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#ressources">Ressources</a></li>
+    </ul>
+    <a href="#newsletter" class="nav-cta">S'abonner</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Urbanisme · Méditerranée · Développement durable</p>
+      <h1 class="hero-title">
+        La ville<br>
+        <em>se dessine</em><br>
+        avant de se bâtir
+      </h1>
+      <p class="hero-desc">
+        Analyses, cartographies et réflexions sur la fabrique urbaine méditerranéenne — 
+        pour bâtir des villes plus durables, plus justes et pleines d'espoir.
+      </p>
+      <div class="hero-actions">
+        <a href="#themes" class="btn-primary">Explorer les thèmes</a>
+        <a href="#articles" class="btn-ghost">Derniers articles →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Trame urbaine SVG -->
+      <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fond -->
+        <rect width="600" height="700" fill="#1a3550"/>
+        <!-- Grille -->
+        <defs>
+          <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="700" fill="url(#grid)"/>
+
+        <!-- Rues principales -->
+        <rect x="0" y="200" width="600" height="12" fill="#2e6b8a" opacity="0.8"/>
+        <rect x="0" y="420" width="600" height="10" fill="#2e6b8a" opacity="0.8"/>
+        <rect x="180" y="0" width="12" height="700" fill="#2e6b8a" opacity="0.8"/>
+        <rect x="380" y="0" width="10" height="700" fill="#2e6b8a" opacity="0.8"/>
+
+        <!-- Rues secondaires -->
+        <rect x="0" y="310" width="180" height="5" fill="#1a3550" opacity="0.9"/>
+        <rect x="192" y="310" width="188" height="5" fill="#1a3550" opacity="0.9"/>
+        <rect x="390" y="310" width="210" height="5" fill="#1a3550" opacity="0.9"/>
+        <rect x="80" y="212" width="6" height="188" fill="#1a3550" opacity="0.9"/>
+        <rect x="270" y="212" width="6" height="208" fill="#1a3550" opacity="0.9"/>
+        <rect x="480" y="212" width="6" height="208" fill="#1a3550" opacity="0.9"/>
+        <rect x="80" y="430" width="6" height="270" fill="#1a3550" opacity="0.9"/>
+        <rect x="270" y="430" width="6" height="270" fill="#1a3550" opacity="0.9"/>
+
+        <!-- Îlots/bâtiments -->
+        <rect x="20" y="30" width="150" height="160" fill="#162d45" rx="1"/>
+        <rect x="30" y="40" width="60" height="70" fill="#1e4a6a" rx="1"/>
+        <rect x="100" y="40" width="60" height="45" fill="#1e4a6a" rx="1"/>
+        <rect x="30" y="120" width="140" height="60" fill="#1e4a6a" rx="1"/>
+
+        <rect x="192" y="30" width="178" height="160" fill="#162d45" rx="1"/>
+        <rect x="202" y="40" width="70" height="80" fill="#1e4a6a" rx="1"/>
+        <rect x="282" y="40" width="78" height="40" fill="#1e4a6a" rx="1"/>
+        <rect x="282" y="90" width="78" height="30" fill="#1d3f5c" rx="1"/>
+        <rect x="202" y="130" width="158" height="50" fill="#1e4a6a" rx="1"/>
+
+        <!-- Zone signalée (accent vert) -->
+        <rect x="390" y="30" width="190" height="160" fill="rgba(232,160,32,0.06)" rx="1" stroke="rgba(232,160,32,0.3)" stroke-width="1.5"/>
+        <rect x="400" y="40" width="80" height="90" fill="#1e4a6a" rx="1"/>
+        <rect x="490" y="40" width="80" height="50" fill="#1e4a6a" rx="1"/>
+        <rect x="490" y="100" width="80" height="30" fill="#1d3f5c" rx="1"/>
+        <rect x="400" y="140" width="170" height="40" fill="#1e4a6a" rx="1"/>
+
+        <!-- Étiquette zone -->
+        <rect x="404" y="34" width="90" height="18" fill="rgba(232,160,32,0.9)" rx="1"/>
+        <text x="410" y="46" font-family="monospace" font-size="8" fill="#0d1b2a" letter-spacing="1">ZONE PRIORITAIRE</text>
+
+        <!-- Îlots bas -->
+        <rect x="20" y="212" width="50" height="88" fill="#1a3a52" rx="1"/>
+        <rect x="86" y="212" width="86" height="88" fill="#162d45" rx="1"/>
+        <rect x="192" y="212" width="68" height="88" fill="#1e4a6a" rx="1"/>
+        <rect x="276" y="212" width="94" height="88" fill="#162d45" rx="1"/>
+        <rect x="390" y="212" width="80" height="88" fill="#1e4a6a" rx="1"/>
+        <rect x="490" y="212" width="90" height="88" fill="#162d45" rx="1"/>
+
+        <rect x="20" y="322" width="50" height="88" fill="#1e4a6a" rx="1"/>
+        <rect x="86" y="322" width="86" height="88" fill="#162d45" rx="1"/>
+        <rect x="192" y="322" width="68" height="88" fill="#1a3a52" rx="1"/>
+        <rect x="276" y="322" width="94" height="88" fill="#1e4a6a" rx="1"/>
+        <rect x="390" y="322" width="80" height="88" fill="#162d45" rx="1"/>
+        <rect x="490" y="322" width="90" height="88" fill="#1e4a6a" rx="1"/>
+
+        <!-- Espace vert -->
+        <ellipse cx="90" cy="510" rx="65" ry="55" fill="rgba(80,140,60,0.25)" stroke="rgba(80,140,60,0.4)" stroke-width="1"/>
+        <ellipse cx="90" cy="510" rx="40" ry="32" fill="rgba(80,140,60,0.2)"/>
+        <rect x="83" y="458" width="6" height="110" fill="rgba(80,140,60,0.3)"/>
+        <rect x="27" y="503" width="128" height="6" fill="rgba(80,140,60,0.3)"/>
+        <text x="64" y="515" font-family="monospace" font-size="7" fill="rgba(120,200,100,0.7)" letter-spacing="1">PARC</text>
+
+        <!-- Eau -->
+        <path d="M 276 450 Q 340 480 380 445 L 380 700 L 276 700 Z" fill="rgba(40,90,160,0.2)" stroke="rgba(60,120,200,0.3)" stroke-width="1"/>
+
+        <!-- Pin interactif -->
+        <circle cx="298" cy="270" r="7" fill="#e8a020" opacity="0.9"/>
+        <circle cx="298" cy="270" r="14" fill="rgba(232,160,32,0.15)"/>
+
+        <!-- Lignes de transport -->
+        <path d="M 0 380 Q 150 360 300 380 Q 450 400 600 380" fill="none" stroke="rgba(200,100,50,0.6)" stroke-width="2" stroke-dasharray="8,4"/>
+        <text x="10" y="374" font-family="monospace" font-size="7" fill="rgba(200,100,50,0.7)">L2 — TRAM</text>
+      </svg>
+
+      <p class="city-label">Visualisation schématique · OpenStreetMap</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stat">
+      <div class="stat-num">56 %</div>
+      <div class="stat-label">de la population mondiale vit en ville</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2050</div>
+      <div class="stat-label">deux tiers d'urbains attendus</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12 M</div>
+      <div class="stat-label">de logements vacants en France</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">ZAN</div>
+      <div class="stat-label">zéro artificialisation nette d'ici 2050</div>
+    </div>
+  </div>
+
+  <!-- THÈMES -->
+  <section class="section" id="themes">
+    <h2 class="section-title">Thématiques</h2>
+    <p class="section-sub">Des angles d'entrée pour comprendre la complexité du fait urbain.</p>
+
+    <div class="themes-grid">
+      <div class="theme-card">
+        <span class="theme-icon">🏗️</span>
+        <h3 class="theme-title">Planification & ZAN</h3>
+        <p class="theme-desc">Zéro artificialisation nette, SCOT, PLU — les outils réglementaires qui façonnent le sol et conditionnent les projets de demain.</p>
+        <span class="theme-tag">Réglementation</span>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">🌿</span>
+        <h3 class="theme-title">Ville durable</h3>
+        <p class="theme-desc">Nature en ville, îlots de chaleur, mobilités douces : comment les territoires s'adaptent aux enjeux climatiques.</p>
+        <span class="theme-tag">Environnement</span>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">🏘️</span>
+        <h3 class="theme-title">Logement & mixité</h3>
+        <p class="theme-desc">Crise du logement, gentrification, habitat participatif — les tensions sociales au cœur de la fabrique urbaine.</p>
+        <span class="theme-tag">Social</span>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">🚆</span>
+        <h3 class="theme-title">Mobilités</h3>
+        <p class="theme-desc">Transports en commun, vélo, voiture autonome, trottinette : la révolution des déplacements reconfigure l'espace public.</p>
+        <span class="theme-tag">Infrastructure</span>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">🗺️</span>
+        <h3 class="theme-title">SIG & Données</h3>
+        <p class="theme-desc">Cartographies, open data, données IGN — visualiser le territoire pour mieux le comprendre et le décider.</p>
+        <span class="theme-tag">Technologie</span>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">⚖️</span>
+        <h3 class="theme-title">Gouvernance</h3>
+        <p class="theme-desc">Intercommunalité, participation citoyenne, métropolisation — qui décide de la ville, et comment ?</p>
+        <span class="theme-tag">Politique</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLE VEDETTE -->
+  <section class="featured" id="articles">
+    <div class="featured-inner">
+      <div class="featured-img">
+        <div class="featured-img-label">À la une</div>
+        <!-- Illustration "bâtiments" en CSS -->
+        <div class="buildings">
+          <div class="b" style="height:160px"></div>
+          <div class="b" style="height:240px"></div>
+          <div class="b" style="height:110px"></div>
+          <div class="b" style="height:200px"></div>
+          <div class="b" style="height:290px"></div>
+          <div class="b" style="height:140px"></div>
+          <div class="b" style="height:180px"></div>
+          <div class="b" style="height:220px"></div>
+          <div class="b" style="height:95px"></div>
+          <div class="b" style="height:260px"></div>
+        </div>
+      </div>
+      <div class="featured-content">
+        <p class="featured-badge">→ Dossier · ZAN 2024</p>
+        <h2 class="featured-title">Le zéro artificialisation nette : utopie ou révolution silencieuse ?</h2>
+        <p class="featured-text">
+          Inscrit dans la loi Climat & Résilience, l'objectif ZAN 2050 oblige communes et intercommunalités 
+          à repenser radicalement leur développement. Entre blocages politiques et opportunités de renouvellement 
+          urbain, le point sur un chantier qui redéfinit les règles du jeu.
+        </p>
+        <div class="featured-meta">
+          <span>15 juin 2025</span>
+          <span>8 min de lecture</span>
+          <span>Planification</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="map-section" id="carte">
+    <div class="map-header">
+      <div>
+        <h2 class="section-title">Carte interactive</h2>
+        <p class="section-sub">Explorez les données territoriales : zonages, PLU, indicateurs socio-spatiaux.</p>
+      </div>
+      <a href="#" class="map-link">Ouvrir la carte complète →</a>
+    </div>
+
+    <div class="map-preview">
+      <!-- Rues simulées -->
+      <div class="map-road" style="left:0;top:45%;width:100%;height:8px;opacity:0.5"></div>
+      <div class="map-road" style="left:0;top:65%;width:100%;height:5px;opacity:0.3"></div>
+      <div class="map-road" style="left:30%;top:0;width:8px;height:100%;opacity:0.5"></div>
+      <div class="map-road" style="left:65%;top:0;width:5px;height:100%;opacity:0.3"></div>
+      <div class="map-road" style="left:0;top:25%;width:30%;height:4px;opacity:0.3"></div>
+      <div class="map-road" style="left:65%;top:25%;width:35%;height:4px;opacity:0.3"></div>
+      <div class="map-road" style="left:50%;top:0;width:4px;height:45%;opacity:0.3"></div>
+
+      <!-- Zones -->
+      <div class="map-zone" style="left:5%;top:5%;width:24%;height:38%"></div>
+      <div class="map-zone" style="left:32%;top:5%;width:31%;height:38%;border-color:rgba(232,160,32,0.5);background:rgba(232,160,32,0.08)"></div>
+      <div class="map-zone" style="left:67%;top:5%;width:28%;height:38%"></div>
+      <div class="map-zone" style="left:5%;top:55%;width:24%;height:38%"></div>
+      <div class="map-zone" style="left:32%;top:55%;width:31%;height:38%"></div>
+      <div class="map-zone" style="left:67%;top:55%;width:28%;height:38%"></div>
+
+      <!-- Pins -->
+      <div class="map-pin" style="left:calc(47% - 5px);top:calc(22% - 5px)"></div>
+      <div class="map-tooltip" style="left:53%;top:16%">Zone AU — Extension urbaine</div>
+
+      <div class="map-pin" style="left:calc(15% - 5px);top:calc(70% - 5px);background:#60a5fa"></div>
+      <div class="map-pin" style="left:calc(75% - 5px);top:calc(68% - 5px);background:#f97316"></div>
+
+      <!-- Légende -->
+      <div class="map-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--signal)"></div>
+          Zone à urbaniser
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#60a5fa"></div>
+          Zone naturelle
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#f97316"></div>
+          Zone agricole
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-text">
+      <h2 class="section-title">La lettre urbaine</h2>
+      <p>Analyses et actualités territoriales, deux fois par mois. Gratuit.</p>
+    </div>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="votre@email.fr" />
+      <button class="newsletter-btn">S'abonner</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo"><span>AU</span>Alba Urbana</a>
+        <p>Un média indépendant sur l'urbanisme durable et les territoires méditerranéens en transition.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contenus</h4>
+        <ul>
+          <li><a href="#">Articles</a></li>
+          <li><a href="#">Dossiers</a></li>
+          <li><a href="#">Carte SIG</a></li>
+          <li><a href="#">Ressources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Thèmes</h4>
+        <ul>
+          <li><a href="#">Planification</a></li>
+          <li><a href="#">Logement</a></li>
+          <li><a href="#">Mobilités</a></li>
+          <li><a href="#">Données</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>À propos</h4>
+        <ul>
+          <li><a href="#">Qui sommes-nous</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Alba Urbana — Tous droits réservés</p>
+      <p>Construit avec GitHub Pages · Données OpenStreetMap</p>
+    </div>
+  </footer>
+
+</body>
+</html>
